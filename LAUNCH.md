@@ -13,6 +13,8 @@ step works on its own, so you can stop after any of them.
       the site, `/app`, `/flight`, `/privacy`, `/terms`.
 - [ ] Optional: your own domain (worker → Settings → Domains), about $10 a year.
 - [ ] Delete the old Vercel project once Cloudflare works.
+- [ ] Set a secret `ADMIN_KEY` (worker → Settings → Variables and Secrets): a long random password.
+      Then open `/admin` on your site and enter it to read feedback and approve ideas.
 
 ## 2. Fill in your details (5 min)
 
