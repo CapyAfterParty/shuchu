@@ -16,19 +16,12 @@ step works on its own, so you can stop after any of them.
 - [ ] Set a secret `ADMIN_KEY` (worker → Settings → Variables and Secrets): a long random password.
       Then open `/admin` on your site and enter it to read feedback and approve ideas.
 
-## 2. Fill in your details (5 min)
+## 2. Fill in your details ✓
 
-Search both repos for `[` and replace:
-
-| Placeholder | Where | Example |
-| --- | --- | --- |
-| `[YOUR NAME OR BUSINESS NAME]` | `shuchu-web/privacy.html`, `terms.html` | Jane Doe, or Shuchu Ltd |
-| `[COUNTRY]` | same | United Kingdom |
-| `[CONTACT EMAIL]` | same, and `docs/play-store/listing.md` | a new address just for Shuchu |
-| `[YOUR SITE]` | `docs/play-store/listing.md`, `docs/app-store/README.md` | shuchu.app |
-
-Tip: make a separate email for Shuchu (support@ your domain, or a free one);
-it goes on public pages.
+Done: **Shuchu Studio**, **Canada**, **helloshuchu@gmail.com**, site **https://shuchu.whereiscapy.workers.dev**
+(privacy and terms pages, Play and App Store listings). If you get your own
+domain later, swap the site address in `docs/play-store/listing.md` and
+`docs/app-store/README.md`.
 
 ## 3. The new Android app (15 min + waiting)
 

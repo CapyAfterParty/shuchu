@@ -56,12 +56,12 @@ iPhone, and Shuchu is on your phone.
 | Promotional text | Your head isn't a to-do list. Catch it in three seconds; it waits, timed, for a calm plan later. |
 | Description | The **Full description** from [`../play-store/listing.md`](../play-store/listing.md), then this line at the end: `Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/` |
 | Keywords (100) | `to do,todo,inbox,thoughts,capture,planner,focus,calm,adhd,tasks,brain dump,timer,notes,sync` |
-| Support URL | https://[YOUR SITE] |
-| Privacy Policy URL | https://[YOUR SITE]/privacy |
+| Support URL | https://shuchu.whereiscapy.workers.dev |
+| Privacy Policy URL | https://shuchu.whereiscapy.workers.dev/privacy |
 | Category | Productivity (secondary: Lifestyle) |
 | Age rating | 4+ (answer None to every content question) |
 | Screenshots, 6.9" display | [`images/iphone-1-catch.png`](images/) … `iphone-5-hello.png` (1320 × 2868) |
-| Copyright | 2026 [YOUR NAME] |
+| Copyright | 2026 Shuchu Studio |
 
 ## 5. App Privacy (App Store Connect → App Privacy)
 
@@ -97,7 +97,7 @@ guidance when you get there.
 ## 7. Review notes (App Review Information)
 
 ```
-Shuchu works without any account. To try Sync (optional): open https://[YOUR SITE]/app
+Shuchu works without any account. To try Sync (optional): open https://shuchu.whereiscapy.workers.dev/app
 on a computer, click "Link your phone", and in the app go to Settings → Computer → Scan.
 Sync is free for 14 days from linking, then a subscription (Settings → Computer → Keep Sync;
 "Restore a purchase" is right below it).

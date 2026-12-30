@@ -1,6 +1,6 @@
 # Shuchu on Google Play: everything to paste
 
-Fill in the three `[BRACKETED]` items, then copy each part into Play Console.
+Copy each part into Play Console.
 Images are in [`images/`](images/).
 
 ---
@@ -76,19 +76,19 @@ Made to lower your heart rate.
 | App or game | App |
 | Category | **Productivity** |
 | Tags | To-do list, Productivity, Notes, Planner, Focus |
-| Contact email | [CONTACT EMAIL] |
-| Website | https://[YOUR SITE] |
-| Privacy policy | https://[YOUR SITE]/privacy |
+| Contact email | helloshuchu@gmail.com |
+| Website | https://shuchu.whereiscapy.workers.dev |
+| Privacy policy | https://shuchu.whereiscapy.workers.dev/privacy |
 
 ---
 
 ## App content (Policy → App content)
 
-**Privacy policy:** `https://[YOUR SITE]/privacy`
+**Privacy policy:** `https://shuchu.whereiscapy.workers.dev/privacy`
 
 **Ads:** No, the app doesn't contain ads.
 
-**App access:** All functionality is available without special access. (No login. Sync needs a computer to link with: reviewers can open `https://[YOUR SITE]/app` on any computer and scan its code; or note "Sync is optional".)
+**App access:** All functionality is available without special access. (No login. Sync needs a computer to link with: reviewers can open `https://shuchu.whereiscapy.workers.dev/app` on any computer and scan its code; or note "Sync is optional".)
 
 **Content rating** (questionnaire): Category *Utility, Productivity, Communication, or Other*. Answer **No** to everything: no violence, sexuality, language, controlled substances, gambling; users can't interact or share content with other users; no location sharing; no purchases of digital goods… **except**: "Does the app allow users to purchase digital goods?" → **Yes** (the Sync subscription). Expected rating: Everyone / PEGI 3.
 
