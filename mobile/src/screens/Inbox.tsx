@@ -25,7 +25,8 @@ import { Reveal } from '../ui/motion';
 import { SheetHeader } from '../ui/SheetHeader';
 import { Glass } from '../scene/Glass';
 import { Eyes } from '../ui/Eyes';
-import { line } from '../shu/lines';
+import { doneLine, line } from '../shu/lines';
+import { countDone } from '../data/friend';
 import { Bubble, useSpeech } from '../shu/Speech';
 import { ScrollArea } from '../ui/ScrollArea';
 import { Txt } from '../ui/Txt';
@@ -63,6 +64,9 @@ export function Inbox({ onClose, onOpen }: { onClose: () => void; onOpen: (id: s
   function clear(t: Task) {
     feel.done();
     void updateTask(t.id, { status: 'done' });
+    // a run of finished things gets a cheer
+    const cheer = doneLine(countDone());
+    if (cheer) say(cheer);
   }
   function letGo(t: Task, reason: NotDoingReason) {
     feel.land(1);
@@ -87,6 +91,12 @@ export function Inbox({ onClose, onOpen }: { onClose: () => void; onOpen: (id: s
   return (
     <View style={styles.fill}>
       <SheetHeader title="Inbox" onClose={onClose} closeLabel="Close inbox" />
+      {/* Shu's cheer for a run of finished things, when he isn't in view */}
+      {said && !empty && (
+        <Reveal key={said.key} delay={0} rise={4} style={styles.cheer}>
+          <Txt variant="whisper" tone="soft" align="center">{said.text}</Txt>
+        </Reveal>
+      )}
 
       <ScrollArea contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
         {empty && (
@@ -287,6 +297,7 @@ function StillTrue({ task, onKeep, onLetGo }: { task: Task; onKeep: () => void; 
 }
 
 const styles = StyleSheet.create({
+  cheer: { marginTop: -6, marginBottom: 4 },
   fill: { flex: 1 },
   scroll: { paddingHorizontal: space.gutter, paddingBottom: 64 },
   empty: { paddingTop: 110, alignItems: 'center' },

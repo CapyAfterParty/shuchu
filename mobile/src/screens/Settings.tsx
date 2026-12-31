@@ -1,7 +1,8 @@
 // Settings: a few grouped rows. Label on the left, its control on the right.
 
 import { useCallback, useEffect, useState } from 'react';
-import { Linking, Platform, Pressable, StyleSheet, View } from 'react-native';
+import { Linking, Platform, Pressable, StyleSheet, TextInput, View } from 'react-native';
+import { setFriendName, useFriend } from '../data/friend';
 import { type Appearance, type HapticLevel, updateSettings, useSettings } from '../data/settings';
 import { customerId, forgetEverywhere, refreshPlan, unlink, useTasks } from '../data/tasks';
 import { buy, offers, restoreBought, type Offer } from '../data/purchases';
@@ -35,6 +36,8 @@ export function Settings({ onClose, onReplay }: { onClose: () => void; onReplay:
   const computer = useTasks((x) => x.devices.find((d) => !/Android|iPhone/.test(d.platform)));
   const plan = useTasks((x) => x.plan);
   const [scanning, setScanning] = useState(false);
+  const savedName = useFriend((f) => f.name ?? '');
+  const [name, setName] = useState(savedName);
   // Shuchu Sync, bought through this phone's store (RevenueCat); nothing shows if it isn't set up
   const [plans, setPlans] = useState<Offer[]>([]);
   const [buying, setBuying] = useState(false);
@@ -96,6 +99,26 @@ export function Settings({ onClose, onReplay }: { onClose: () => void; onReplay:
       <SheetHeader title="Settings" onClose={onClose} closeLabel="Close settings" />
 
       <ScrollArea contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
+        <Group title="You" delay={next()}>
+          <Row>
+            <Icon name="hand" size={19} color={p.inkSoft} />
+            <Txt variant="body" style={styles.grow} numberOfLines={1}>Your name</Txt>
+            <TextInput
+              allowFontScaling={false}
+              underlineColorAndroid="transparent"
+              value={name}
+              onChangeText={setName}
+              onEndEditing={() => { setFriendName(name); if (name.trim() && name.trim() !== savedName) say(`Nice to meet you properly, ${name.trim()}!`); }}
+              placeholder="your name"
+              placeholderTextColor={p.inkFaint}
+              maxLength={24}
+              returnKeyType="done"
+              style={[styles.nameInput, { color: p.ink }, Platform.OS === 'web' ? ({ outlineStyle: 'none' } as object) : null]}
+              accessibilityLabel="What Shu calls you"
+            />
+          </Row>
+        </Group>
+
         <Group title="Computer" delay={next()}>
           {linked ? (
             <>
@@ -304,6 +327,7 @@ const styles = StyleSheet.create({
   shuBubble: { bottom: 62, left: -80, right: -80 },
   replay: { paddingVertical: space.s },
   restore: { paddingBottom: space.m, paddingLeft: 31 },
+  nameInput: { ...T.label, minWidth: 110, textAlign: 'right', paddingVertical: space.s },
 });
 
 function ago(t: number): string {

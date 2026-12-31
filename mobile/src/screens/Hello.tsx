@@ -25,6 +25,7 @@ import { Eyes } from '../ui/Eyes';
 import { Headline } from '../ui/Headline';
 import { glide, melt } from '../ui/motion';
 import { Txt } from '../ui/Txt';
+import { greet, helloWhisper } from '../shu/lines';
 
 const DEW = 6;
 
@@ -66,6 +67,7 @@ export function Hello({ waiting, fromSplash = false, onLeave, onGone }: {
   const eyes = useSharedValue(0);
   const [phase, setPhase] = useState<'forming' | 'here' | 'leaving'>('forming');
   const gone = useRef(false);
+  const [whisper] = useState(() => helloWhisper(waiting));
 
   useFrameCallback(() => {
     const g = gather.value;
@@ -144,10 +146,10 @@ export function Hello({ waiting, fromSplash = false, onLeave, onGone }: {
     <Pressable style={StyleSheet.absoluteFill} onPress={handOver} accessibilityRole="button" accessibilityLabel="Continue">
       <Eyes follow={drop} show={eyes} />
       <Animated.View style={[styles.words, { top: cy + R + 28 }, wordsStyle]} pointerEvents="none">
-        {phase !== 'forming' && <Headline text={greeting(new Date().getHours())} stagger={110} />}
-        {phase !== 'forming' && waiting > 0 && (
+        {phase !== 'forming' && <Headline text={greet(new Date().getHours())} stagger={110} />}
+        {phase !== 'forming' && whisper && (
           <View style={styles.count}>
-            <Txt variant="whisper" tone="soft" align="center">{waiting} waiting</Txt>
+            <Txt variant="whisper" tone="soft" align="center">{whisper}</Txt>
           </View>
         )}
       </Animated.View>

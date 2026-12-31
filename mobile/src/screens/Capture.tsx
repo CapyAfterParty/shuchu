@@ -22,7 +22,8 @@ import { useTheme, useTypeScale } from '../theme/theme';
 import { font, space, spring, type as T } from '../theme/tokens';
 import { GlassButton } from '../ui/GlassButton';
 import { Eyes, type Mood } from '../ui/Eyes';
-import { line, MILESTONES } from '../shu/lines';
+import { line, MILESTONES, notice, pokeLine } from '../shu/lines';
+import { countPoke, friend, hintedName } from '../data/friend';
 import { Bubble, useSpeech } from '../shu/Speech';
 import { Icon } from '../ui/Icon';
 import { emptyFrame, melt, Reveal, useSpark } from '../ui/motion';
@@ -122,7 +123,7 @@ export function Capture({ presence, active, onOpenInbox, onOpenSettings }: Props
     // Shu remarks on milestones, and now and then on a catch; never every time
     const today = new Date().toDateString();
     const n = tasks.filter((t) => new Date(t.createdAt).toDateString() === today).length + 1;
-    const remark = MILESTONES.has(n) ? line('milestone', n) : Math.random() < 0.3 ? line('caught') : null;
+    const remark = notice(words) ?? (MILESTONES.has(n) ? line('milestone', n) : Math.random() < 0.3 ? line('caught') : null);
     if (remark) setTimeout(() => say(remark), 650);
     saidLong.current = false;
     const task = await catchThought(words);
@@ -134,7 +135,11 @@ export function Capture({ presence, active, onOpenInbox, onOpenSettings }: Props
   function poke() {
     const now = Date.now();
     pokes.current = [...pokes.current.filter((t) => now - t < 6000), now];
-    say(line(pokes.current.length >= 3 ? 'pokeAgain' : 'poke'));
+    countPoke();
+    const f = friend.get();
+    // a friend who pokes a lot: once, he says where to tell him your name
+    if (pokes.current.length === 3 && !f.name && !f.hintedName && f.opens >= 2) { hintedName(); say('Psst. Tell me your name in Settings. I’d like to know.'); }
+    else say(pokeLine(pokes.current.length));
     setJoy(true);
     clearTimeout(joyTimer.current);
     joyTimer.current = setTimeout(() => setJoy(false), 1200);

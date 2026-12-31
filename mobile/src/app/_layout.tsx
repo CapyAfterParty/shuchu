@@ -21,6 +21,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { settingsReady, useSettings } from '../data/settings';
 import { startTasks } from '../data/tasks';
+import { startFriend } from '../data/friend';
 import { syncEvening } from '../feel/evening';
 import { Scene } from '../scene/Scene';
 import { motion } from '../scene/world';
@@ -55,7 +56,7 @@ export default function Root() {
   }, [calm, reduced]);
 
   useEffect(() => {
-    void settingsReady.then(startTasks).then(() => {
+    void settingsReady.then(() => Promise.all([startTasks(), startFriend()])).then(() => {
       setReady(true);
       void syncEvening();
     });
